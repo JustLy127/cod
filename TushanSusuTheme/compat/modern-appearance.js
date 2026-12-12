@@ -1,6 +1,6 @@
 (async () => {
   const key = '__susuModernAppearanceCompatibility';
-  const version = 7;
+  const version = 8;
   const previous = window[key];
   if (previous?.version === version) {
     return true;
@@ -62,8 +62,7 @@
     --color-text-primary-surface --color-text-primary-soft --color-text-primary-soft-alt
     --color-text-primary-ghost --color-text-primary-ghost-hover
     --color-text-primary-outline --color-text-primary-outline-hover
-    --user-message-text-color --input-text-color --color-text-composer-primary
-    --app-color-text-primary-solid --color-text-chatgpt-recovery`, text);
+    --user-message-text-color --input-text-color --color-text-chatgpt-recovery`, text);
   set(`--color-text-secondary --color-token-text-secondary --color-text-secondary-solid
     --app-color-text-secondary --app-color-text-foreground-secondary
     --color-text-secondary-outline --color-text-secondary-outline-hover
@@ -76,7 +75,9 @@
     --app-color-text-accent --app-color-icon-accent --color-token-text-link-foreground
     --color-text-composer-reference --link-primary-text-color
     --color-background-primary-solid --app-color-background-button-primary`, accent);
-  set('--app-color-text-button-primary --app-color-text-on-accent --color-text-primary-solid --color-text-accent-action --color-text-inverse', panel);
+  // The native stop icon inherits --app-color-text-primary-solid via text-neutral-solid.
+  set(`--app-color-text-button-primary --app-color-text-on-accent --app-color-text-primary-solid
+    --color-text-primary-solid --color-text-composer-primary --color-text-accent-action --color-text-inverse`, panel);
   set('--app-color-background-button-primary-hover --color-background-primary-solid-hover', '#923753');
   set('--app-color-background-button-primary-active --color-background-primary-solid-active', '#7b2d46');
   set(`--app-color-background-button-primary-inactive --app-color-background-button-secondary
@@ -142,6 +143,15 @@
     /* The profile route has an opaque backdrop over the shell artwork. */
     ${mainSurface} .bg-surface:has(> [data-profile-scroll]){background-color:transparent!important;}
     ${composerSurface}{background:${panel}!important;color:${text}!important;border-color:${border}!important;}
+    /* Send, voice, stop and end voice use different solid backgrounds. Keep
+       the pair local to the action button, including unpersonalized composers. */
+    ${composerSurface} button.size-token-button-composer:is(.bg-composer-primary.text-composer-primary,.bg-neutral-solid.text-neutral-solid,.bg-codex-icon.text-composer-primary){
+      --color-background-composer-primary:${accent};
+      --color-background-neutral-solid:${accent};
+      --color-codex-icon:${accent};
+      --color-text-composer-primary:${panel};
+      --color-text-neutral-solid:${panel};
+    }
     /* Pair tooltip text and background. The positioning wrapper stays transparent. */
     ${scope} [role="tooltip"]{background-color:${panel}!important;color:${text}!important;border-color:${border}!important;}
     ${scope} :is([role="menu"],[role="dialog"],[role="alertdialog"],[role="listbox"],

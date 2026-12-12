@@ -6,13 +6,13 @@
 
 ## 下载与安装
 
-先在目标电脑安装官方 Codex Windows 客户端，并使用你自己的账号正常登录一次。当前支持 **Windows x64、默认 C 盘 WindowsApps 安装的商店版**，软件包标识为 `OpenAI.Codex_2p2nqsd0c76g0`。v1.0.10 针对 Codex `26.1117.4957.0` 的侧栏悬停提示更新配色。其他版本或安装位置需要另行验证。
+先在目标电脑安装官方 Codex Windows 客户端，并使用你自己的账号正常登录一次。当前支持 **Windows x64、默认 C 盘 WindowsApps 安装的商店版**，软件包标识为 `OpenAI.Codex_2p2nqsd0c76g0`。v1.0.11 针对 Codex `26.1209.2770.0` 修复了输入框右侧圆形按钮的配色。其他版本或安装位置需要另行验证。
 
 有两种下载方式：
 
 | 下载内容 | 安装方式 | 是否需要联网准备工具 |
 | --- | --- | --- |
-| 仓库页面 **Releases** 中的 Windows x64 完整安装 ZIP | 解压后双击 `Install.cmd`，也可以直接运行 `Setup.cmd` | 已含运行工具，安装包本身可离线使用 |
+| [Windows x64 完整安装包 v1.0.11](https://github.com/JustLy127/cod/releases/download/v1.0.11/cod-windows-x64-v1.0.11.zip) | 解压后双击 `Install.cmd`，也可以直接运行 `Setup.cmd` | 已含运行工具，安装包本身可离线使用 |
 | 仓库页面 **Code → Download ZIP**，或 Git 克隆的源码 | 解压后双击 `Install.cmd`，先下载固定版本的工具并编译，再执行安装 | 首次需要联网 |
 
 1. 将下载内容**完整解压**到准备长期保留的可写文件夹，例如 `D:\Codex-Susu\`。不要在压缩包里直接运行。
@@ -27,12 +27,14 @@
 
 ## 已安装，如何更新主题
 
-v1.0.10 为图钉等侧栏悬停提示设置暖白底和深色文字，同时包含 v1.0.9 的主窗口兼容修复。[v1.0.10 更新说明](docs/RELEASE-v1.0.10.md)
+[v1.0.11](docs/RELEASE-v1.0.11.md) 将输入框右侧圆形按钮改为玫瑰色底、暖白图标，修复停止图标与背景同色、语音和发送图标对比度不足的问题。
 
-1. 在 GitHub 发布页下载 **cod-windows-x64-v1.0.10.zip**，完整解压到一个新的临时文件夹。[最新 Release](https://github.com/JustLy127/cod/releases/latest)
+**每台电脑只需更新一次，无需逐版安装。** 只要原安装目录完整、保留了 `checksums.json`，且更新程序能找到该目录，就可以直接使用新版完整包中的 `Update-Theme.cmd`。新版的两个主题文件已包含此前的累计修复，包括 [v1.0.10 的侧栏悬停提示修复](docs/RELEASE-v1.0.10.md)和 [v1.0.9 的主窗口兼容修复](docs/RELEASE-v1.0.9.md)。
+
+1. 下载 [cod-windows-x64-v1.0.11.zip](https://github.com/JustLy127/cod/releases/download/v1.0.11/cod-windows-x64-v1.0.11.zip)，完整解压到一个新的临时文件夹。也可前往[最新发布页](https://github.com/JustLy127/cod/releases/latest)下载完整包。
 2. 在需要修复的电脑上保存任务，从 Codex 菜单或托盘选择“退出”。只点击窗口右上角 × 通常不会完整退出。
 3. 双击新包根目录的 **Update-Theme.cmd**。它会从已有“Codex - 涂山苏苏”快捷方式找到原安装目录，备份并更新两个主题兼容文件。
-4. 更新成功后，从原来的 **Codex - 涂山苏苏** 快捷方式重新打开。使用这个补丁方式时，可以删除刚解压的临时新包；原安装文件夹需要保留。
+4. 更新成功后，从原来的 **Codex - 涂山苏苏** 快捷方式重新打开。确认主题生效后，可以删除刚解压的临时新包。请保留原安装文件夹。
 
 更新会保留原来的动画、启动器设置、窗口恢复方式和宠物素材，不需要重新登录或导入宠物。它也会更新原安装包的文件校验记录，失败时尝试恢复备份。更新记录和备份位于原目录的 `TushanSusuTheme\runtime-data`。
 
